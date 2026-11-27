@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma de Vacaciones - Móviles</title>
+  <!-- Bootstrap 5.3.8 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="./css/estilos.css">
+</head>
+
+<body>
+
+  <!-- Barra de navegación superior -->
+  <nav class="navbar navbar-dark navbar-custom sticky-top shadow-sm">
+    <div class="container-fluid px-3 px-md-4">
+      <span class="navbar-brand fw-bold d-flex align-items-center gap-2">
+        <i class="bi bi-calendar2-week-fill text-warning"></i>
+        Cronograma de Vacaciones · Móviles
+      </span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-light text-dark fw-semibold d-none d-sm-inline">
+          01/01/2027 – 10/04/2027 (100 días)
+        </span>
+        <button id="btnDarkMode" class="btn btn-sm btn-outline-light fw-semibold" title="Cambiar tema">
+          <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
+          <span class="d-none d-md-inline ms-1" id="darkModeText">Modo Oscuro</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-3 px-md-4 py-4">
+
+    <!-- Tarjetas KPI superiores -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="card kpi-card shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small fw-semibold text-uppercase">Personal Total</div>
+            <div class="fs-3 fw-bold text-body mt-1" id="kpiTotal">9</div>
+            <div class="small text-secondary">5 Tucumán · 4 Salta/Jujuy</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card kpi-card kpi-yellow shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small fw-semibold text-uppercase">Días de Vacaciones</div>
+            <div class="fs-3 fw-bold text-body mt-1" id="kpiVacDays">162</div>
+            <div class="small text-secondary">Bloques de 14, 15 y 21 días</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card kpi-card kpi-green shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small fw-semibold text-uppercase">Primer Reintegro (VT)</div>
+            <div class="fs-5 fw-bold text-success mt-2">21/01/2027</div>
+            <div class="small text-secondary">Luna Gonzalo (Tucumán)</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card kpi-card kpi-blue shadow-sm h-100">
+          <div class="card-body">
+            <div class="text-muted small fw-semibold text-uppercase">Último Reintegro (VT)</div>
+            <div class="fs-5 fw-bold text-primary mt-2">29/03/2027</div>
+            <div class="small text-secondary">Padua Walter (Tucumán)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de Filtros y Leyenda -->
+    <div class="card shadow-sm mb-4 filtro-panel">
+      <div class="card-body">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-3">
+            <label for="filterRegion" class="form-label small fw-bold text-secondary mb-1">Zona / Base</label>
+            <select id="filterRegion" class="form-select form-select-sm">
+              <option value="ALL">Todas las zonas (9)</option>
+              <option value="TUCUMAN" class>TUCUMAN (5)</option>
+              <option value="SALTA | JUJUY">SALTA | JUJUY (4)</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label for="filterMonth" class="form-label small fw-bold text-secondary mb-1">Mes</label>
+            <select id="filterMonth" class="form-select form-select-sm">
+              <option value="ALL">Todo el período (Ene – Abr)</option>
+              <option value="1">Enero 2027</option>
+              <option value="2">Febrero 2027</option>
+              <option value="3">Marzo 2027</option>
+              <option value="4">Abril 2027 (1 al 10)</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label for="searchName" class="form-label small fw-bold text-secondary mb-1">Buscar personal</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+              <input type="text" id="searchName" class="form-control" placeholder="Ej: Alarcon, Ferrari...">
+            </div>
+          </div>
+          <div class="col-12 col-md-3 d-flex flex-wrap gap-2 justify-content-md-end">
+            <div class="form-check form-switch d-flex align-items-center gap-2 me-2">
+              <input class="form-check-input" type="checkbox" id="toggleWorkX" checked>
+              <label class="form-check-label small fw-semibold" for="toggleWorkX">Mostrar "X"</label>
+            </div>
+            <button id="btnToggleView" class="btn btn-sm btn-outline-primary fw-semibold">
+              <i class="bi bi-table me-1"></i> <span id="btnToggleText">Resumen por Persona</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="my-3">
+
+        <!-- Leyenda visual -->
+        <div class="d-flex flex-wrap align-items-center gap-3 small">
+          <span class="fw-bold text-secondary">Referencias:</span>
+          <span class="d-inline-flex align-items-center gap-1">
+            <span class="legend-box cell-vac">1..21</span> Vacaciones (días corridos)
+          </span>
+          <span class="d-inline-flex align-items-center gap-1">
+            <span class="legend-box cell-vt">VT</span> Vuelve a trabajar
+          </span>
+          <span class="d-inline-flex align-items-center gap-1">
+            <span class="legend-box cell-work">X</span> Trabaja
+          </span>
+          <span class="d-inline-flex align-items-center gap-1">
+            <span class="legend-box cell-rest"></span> Descanso / Franco
+          </span>
+          <span class="d-inline-flex align-items-center gap-1">
+            <span class="legend-box cell-dash">-</span> Reemplaza a Pedro en Vacaciones
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista 1: Grilla Calendario -->
+    <div id="gridView" class="card shadow-sm border-0">
+      <div class="table-responsive roster-wrapper">
+        <table class="table table-bordered table-sm mb-0 roster-table" id="rosterTable">
+          <thead id="rosterHead"></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vista 2: Resumen por Persona -->
+    <div id="summaryView" class="card shadow-sm border-0 d-none">
+      <div class="card-header bg-white py-3">
+        <h6 class="mb-0 fw-bold text-dark">Detalle de Licencias y Fechas de Reintegro</h6>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Zona</th>
+              <th>Personal</th>
+              <th class="text-center">Días Vacaciones</th>
+              <th>Inicio Licencia</th>
+              <th>Fin Licencia</th>
+              <th>Reintegro (VT)</th>
+              <th class="text-center">Días pendientes</th>
+            </tr>
+          </thead>
+          <tbody id="summaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer-afinoa mt-3">
+    <div class="container py-5">
+      <div class="row g-4 align-items-start">
+        <div
+          class="container d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50">
+          <span><strong> © 2026 AFINOA - Oficina Tucumán. Todos los derechos reservados.</strong></span>
+          <span><strong>Vacaciones 2026 • Br Móviles</strong></span>
+        </div>
+      </div>
+  </footer>
+
+  <!-- Lógica JavaScript separada -->
+  <script src="./js/index.js"></script>
+</body>
+
+</html>

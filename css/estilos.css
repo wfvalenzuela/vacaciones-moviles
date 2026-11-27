@@ -1,0 +1,284 @@
+:root {
+  --brand-primary: #6C9638;
+  --brand-green: #6c9638;
+  --brand-yellow: #f3c235;
+  --vac-bg: #f3c235;
+  --vac-text: #3d2c00;
+  --vt-bg: #d1e7dd;
+  --vt-text: #0f5132;
+}
+
+/* Variables y ajustes para Modo Oscuro */
+[data-bs-theme="dark"] {
+  --vac-bg: #eab308;
+  --vac-text: #1e1b00;
+  --vt-bg: #15803d;
+  --vt-text: #ecfdf5;
+}
+
+[data-bs-theme="dark"] body {
+  background-color: #0f172a;
+}
+
+[data-bs-theme="dark"] .roster-wrapper,
+[data-bs-theme="dark"] .roster-table .sticky-col {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+[data-bs-theme="dark"] .roster-table th,
+[data-bs-theme="dark"] .roster-table td {
+  border-color: #334155;
+}
+
+[data-bs-theme="dark"] .roster-table thead th,
+[data-bs-theme="dark"] .roster-table thead .sticky-col {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+[data-bs-theme="dark"] .month-header {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .weekend-col {
+  background-color: #162032;
+}
+
+[data-bs-theme="dark"] .day-header.weekend-col {
+  background-color: #1e293b;
+  color: #f87171;
+}
+
+[data-bs-theme="dark"] .cell-work {
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .cell-dash {
+  background-color: #0f172a !important;
+  color: #64748b;
+}
+
+/*modo oscuro hasta aqui*/
+
+body {
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.navbar-custom {
+  background-color: var(--brand-primary);
+}
+
+.kpi-card {
+  border: none;
+  border-left: 4px solid var(--brand-primary);
+  border-radius: 0.5rem;
+}
+
+.kpi-card.kpi-yellow {
+  border-left-color: var(--brand-yellow);
+}
+
+.kpi-card.kpi-green {
+  border-left-color: var(--brand-green);
+}
+
+.kpi-card.kpi-blue {
+  border-left-color: #0d6efd;
+}
+
+/* Tabla con scroll horizontal y primera columna fija */
+.roster-wrapper {
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.roster-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.78rem;
+  margin-bottom: 0;
+}
+
+.roster-table th,
+.roster-table td {
+  border-right: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 34px;
+  height: 32px;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+
+/* Encabezado fijo arriba */
+.roster-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: #f8f9fa;
+  color: #334155;
+  font-weight: 700;
+}
+
+.roster-table thead tr:nth-child(2) th {
+  top: 29px;
+}
+
+/* Primera columna (Nombre) fija a la izquierda */
+.roster-table .sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background-color: #ffffff;
+  text-align: left;
+  min-width: 195px;
+  max-width: 195px;
+  font-weight: 600;
+  color: #1e293b;
+  border-right: 2px solid #cbd5e1;
+}
+
+.roster-table thead .sticky-col {
+  z-index: 5;
+  background-color: #e9ecef;
+}
+
+/* Fila separadora de región */
+.region-row td {
+  background-color: #344589 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: left !important;
+  height: 30px;
+}
+
+/* Color para TUCUMAN en la grilla */
+.zona-tucuman td,
+.zona-tucuman .sticky-col {
+  background-color: #344589 !important;
+}
+
+/* Color para SALTA | JUJUY en la grilla */
+.zona-noa td,
+.zona-noa .sticky-col {
+  background-color: #6c9638 !important;
+}
+
+/* Estados de celda */
+.cell-vac {
+  background-color: var(--vac-bg) !important;
+  color: var(--vac-text) !important;
+  font-weight: 800;
+}
+
+.cell-vt {
+  background-color: var(--vt-bg) !important;
+  color: var(--vt-text) !important;
+  font-weight: 800;
+}
+
+.cell-work {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cell-dash {
+  background-color: #f1f5f9 !important;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.weekend-col {
+  background-color: #f8fafc;
+}
+
+.day-header.weekend-col {
+  background-color: #eef2f6;
+  color: #b91c1c;
+}
+
+.month-header {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+/* Badges de leyenda */
+.legend-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.filtro-panel {
+  background-color: #eef3e6;
+  border-radius: 0.5rem;
+  border: 2px solid #3d51e !important;
+}
+
+/* Ajuste para modo oscuro */
+[data-bs-theme="dark"] .filtro-panel {
+  background-color: #172033;
+}
+
+/* Recuadro de Descanso / Franco en blanco */
+.cell-rest {
+  background-color: #ffffff !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Ajuste para modo oscuro */
+[data-bs-theme="dark"] .cell-rest {
+  background-color: #ffffff !important;
+  border-color: #64748b !important;
+}
+
+.cell-n {
+  color: #0d6efd;
+  font-weight: 700;
+}
+
+[data-bs-theme="dark"] .cell-n {
+  color: #60a5fa;
+}
+
+.footer-afinoa {
+  background-color: #6c9638;
+  color: #ffffff;
+  margin-left: 5px;
+  margin-right: 5px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+  overflow: hidden;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
